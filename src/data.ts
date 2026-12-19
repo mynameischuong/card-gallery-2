@@ -46,6 +46,7 @@ const rawCards: CardInput[] = [
   { name: "Elfnote", level: 9, rarity: "rogue", locked: false, image: "/cards/elfnote.jpg", duelist: "Son" },
   { name: "Sun God", level: 7, rarity: "rogue", locked: false, image: "/cards/sunGod.jpg", duelist: "Son" },
   { name: "Ashtra", level: 9, rarity: "meta", locked: false, image: "/cards/ashtra.jpg", duelist: "Son" },
+  { name: "Ghostrick", level: 8, rarity: "rogue", locked: false, image: "/cards/ghostrick.jpg", duelist: "Son" },
 
   // Cuong
   { name: "Raidraptor", level: 7, rarity: "rogue", locked: false, image: "/cards/raidraptor.jpg", duelist: "Cuong" },
@@ -87,6 +88,7 @@ const rawCards: CardInput[] = [
   { name: "Clown Crew", level: 8, rarity: "rogue", locked: false, image: "/cards/clownCrew-1.jpg", duelist: "Bao" },
   { name: "Ancient Gear", level: 5, rarity: "semi-competitive", locked: false, image: "/cards/ancientGear.jpg", duelist: "Bao" },
   { name: "Invoked", level: 7, rarity: "rogue", locked: false, image: "/cards/invoked.jpg", duelist: "Bao" },
+  { name: "Regenesis", level: 7, rarity: "rogue", locked: false, image: "/cards/regenesis.jpg", duelist: "Bao" },
 
   // BaoCyberse
   { name: "Salamangreat", level: 8, rarity: "rogue", locked: false, image: "/cards/salamangreat.jpg", duelist: "BaoCyberse" },
@@ -132,13 +134,16 @@ const rawCards: CardInput[] = [
   { name: "Witchcrafter", level: 9, rarity: "meta", locked: false, image: "/cards/witchcrafter.jpg", duelist: "Chuong" },
   { name: "Magical Musketeer", level: 7, rarity: "rogue", locked: false, image: "/cards/magicalMusketeer.jpg", duelist: "Chuong" },
   { name: "Neos", level: 7, rarity: "rogue", locked: false, image: "/cards/neos.jpg", duelist: "Chuong" },
-  { name: "Toon", level: 7, rarity: "rogue", locked: false, image: "/cards/toon.jpg", duelist: "Chuong" },
+  { name: "Toon", level: 6, rarity: "semi-competitive", locked: false, image: "/cards/toon.jpg", duelist: "Chuong" },
   { name: "Ritual of Light and Darkness", level: 9, rarity: "meta", locked: false, image: "/cards/rolad.jpg", duelist: "Chuong" },
   { name: "Call of the Haunted", level: 7, rarity: "rogue", locked: false, image: "/cards/coth.jpg", duelist: "Chuong" },
   { name: "Fairy Tail", level: 8, rarity: "rogue", locked: false, image: "/cards/fairyTail.jpg", duelist: "Chuong" },
   { name: "UMI", level: 6, rarity: "semi-competitive", locked: false, image: "/cards/umi.jpg", duelist: "Chuong" },
   { name: "Atlantis", level: 7, rarity: "semi-competitive", locked: false, image: "/cards/atlantis.jpg", duelist: "Chuong" },
   { name: "Amazoness Harpie", level: 9, rarity: "meta", locked: false, image: "/cards/amazonessHarpie.jpg", duelist: "Chuong"},
+  { name: "Rose Dragon", level: 7, rarity: "rogue", locked: false, image: "/cards/roseDragon.jpg", duelist: "Chuong" },
+  { name: "Predaplant", level: 7, rarity: "rogue", locked: false, image: "/cards/predaplant.jpg", duelist: "Chuong" },
+  { name: "Regenesis", level: 7, rarity: "rogue", locked: false, image: "/cards/regenesis.jpg", duelist: "Chuong" },
 
   // Du
   //{ name: "Yummy", level: 8, rarity: "meta", locked: false, image: "/cards/yummy-2.jpg", duelist: "Du" },
@@ -245,6 +250,14 @@ const rawCards: CardInput[] = [
 //   { name: "Predaplant", level: 7, rarity: "rogue", locked: false, image: "/cards/predaplant.jpg", duelist: "Thanh" },
 //   { name: "Ryzeal", level: 7, rarity: "rogue", locked: false, image: "/cards/ryzeal.jpg", duelist: "Thanh" },
 
+  // Quan
+  { name: "D-Hero", level: 8, rarity: "rogue", locked: false, image: "/cards/dHero.jpg", duelist: "Quan" },
+  { name: "Lunalight", level: 8, rarity: "rogue", locked: false, image: "/cards/lunalight.jpg", duelist: "Quan" },
+
+  // Long
+  { name: "Sacred Beast", level: 9, rarity: "meta", locked: false, image: "/cards/sacredBeast.jpg", duelist: "Long" },
+  { name: "Ghostrick", level: 8, rarity: "rogue", locked: false, image: "/cards/ghostrick.jpg", duelist: "Long" },
+
   // Toan
   { name: "Plunder Patrol", level: 7, rarity: "rogue", locked: false, image: "/cards/plunderPatrol.jpg", duelist: "Toan" },
   { name: "Magnet Warrior", level: 8, rarity: "rogue", locked: false, image: "/cards/magnetWarrior.jpg", duelist: "Toan" },
@@ -308,6 +321,7 @@ const rawCards: CardInput[] = [
   { name: "Metaphys", level: 7, rarity: "rogue", locked:  true, image: "/cards/metaphys.jpg", duelist: "Chuong Choice" },
   { name: "Zombie World", level: 7, rarity: "rogue", locked:  true, image: "/cards/zombieWorld.jpg", duelist: "Chuong Choice" },
 ];
+
 
 export const cardsData: Card[] = rawCards.map((card, index) => ({
   id: index + 1,
