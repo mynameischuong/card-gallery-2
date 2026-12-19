@@ -171,7 +171,7 @@ const rawCards: CardInput[] = [
   // Fake
   { name: "Dracotail", level: 7, rarity: "rogue", locked: false, image: "/cards/dracotailBranded.jpg", duelist: "Fake" },
   { name: "D/D/D", level: 8, rarity: "rogue", locked: false, image: "/cards/ddd.jpg", duelist: "Fake" },
-  { name: "Atlantean Atlantis", level: 8, rarity: "rogue", locked: false, image: "/cards/atlanteanAtlantis.jpg", duelist: "Fake" },
+  { name: "Atlantean Atlantis", level: 8, rarity: "rogue", locked: false, image: "/cards/atlantisAtlantean.jpg", duelist: "Fake" },
   { name: "Branded", level: 8, rarity: "rogue", locked: false, image: "/cards/branded.jpg", duelist: "Fake" },
   { name: "Purrely", level: 6, rarity: "semi-competitive", locked: false, image: "/cards/purrely.jpg", duelist: "Fake" },
   { name: "Swordsoul", level: 6, rarity: "semi-competitive", locked: false, image: "/cards/swordsoul.jpg", duelist: "Fake" },
@@ -185,7 +185,7 @@ const rawCards: CardInput[] = [
   // Phuc
   { name: "P.U.N.K", level: 7, rarity: "rogue", locked: false, image: "/cards/p.u.n.k.jpg", duelist: "Phuc" },
   { name: "Salamangreat", level: 8, rarity: "rogue", locked: false, image: "/cards/salamangreat.jpg", duelist: "Phuc" },
-  { name: "Atlantean Atlantis", level: 8, rarity: "rogue", locked: false, image: "/cards/atlanteanAtlantis.jpg", duelist: "Phuc" },
+  { name: "Atlantean Atlantis", level: 8, rarity: "rogue", locked: false, image: "/cards/atlantisAtlantean.jpg", duelist: "Phuc" },
   { name: "Ancient Gear", level: 5, rarity: "semi-competitive", locked: false, image: "/cards/ancientGear.jpg", duelist: "Phuc" },
   { name: "Burning Abyss", level: 5, rarity: "semi-competitive", locked: false, image: "/cards/burningAbyss.jpg", duelist: "Phuc" },
   { name: "Infernoid", level: 7, rarity: "rogue", locked: false, image: "/cards/infernoid.jpg", duelist: "Phuc" },
@@ -195,7 +195,7 @@ const rawCards: CardInput[] = [
   { name: "Fire King", level: 7, rarity: "rogue", locked: false, image: "/cards/fireKing.jpg", duelist: "Phuc" },
   { name: "Blitzclique", level: 8, rarity: "rogue", locked: false, image: "/cards/blitzclique.jpg", duelist: "Phuc" },
   { name: "Ashened", level: 5, rarity: "semi-competitive", locked: false, image: "/cards/ashened.jpg", duelist: "Phuc" },
-  { name: "Lair of Darkness", level: 6, rarity: "semi-competitive", locked: false, image: "/cards/lairOfDarkness.jpg", duelist: "Phuc" },
+  { name: "Lair of Darkness", level: 6, rarity: "semi-competitive", locked: false, image: "/cards/lairOfDarkness.png", duelist: "Phuc" },
   { name: "Orcust", level: 7, rarity: "semi-competitive", locked: false, image: "/cards/orcust.jpg", duelist: "Phuc" },
   { name: "Vanquish Soul K9", level: 8, rarity: "rogue", locked: false, image: "/cards/vanquishSoulK9.jpg", duelist: "Phuc" },
   { name: "Unchained", level: 8, rarity: "rogue", locked: false, image: "/cards/unchained.jpg", duelist: "Phuc" },
