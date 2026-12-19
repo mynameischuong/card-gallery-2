@@ -194,10 +194,10 @@ const rawCards: CardInput[] = [
   { name: "Altergeist", level: 6, rarity: "semi-competitive", locked: false, image: "/cards/altergeist.png", duelist: "Phuc" },
   { name: "Fire King", level: 7, rarity: "rogue", locked: false, image: "/cards/fireKing.jpg", duelist: "Phuc" },
   { name: "Blitzclique", level: 8, rarity: "rogue", locked: false, image: "/cards/blitzclique.jpg", duelist: "Phuc" },
-  { name: "Ashened", level: 5, rarity: "semi-competitive", locked: false, image: "/cards/ashened.jpg", duelist: "Phuc" },
+  { name: "Ashened", level: 5, rarity: "semi-competitive", locked: false, image: "/cards/ashened.jpeg", duelist: "Phuc" },
   { name: "Lair of Darkness", level: 6, rarity: "semi-competitive", locked: false, image: "/cards/lairOfDarkness.png", duelist: "Phuc" },
   { name: "Orcust", level: 7, rarity: "semi-competitive", locked: false, image: "/cards/orcust.jpg", duelist: "Phuc" },
-  { name: "Vanquish Soul K9", level: 8, rarity: "rogue", locked: false, image: "/cards/vanquishSoulK9.jpg", duelist: "Phuc" },
+  { name: "Vanquish Soul K9", level: 8, rarity: "rogue", locked: false, image: "/cards/vanquishSoul.jpg", duelist: "Phuc" },
   { name: "Unchained", level: 8, rarity: "rogue", locked: false, image: "/cards/unchained.jpg", duelist: "Phuc" },
   { name: "Ritual of Light and Darkness", level: 9, rarity: "meta", locked: false, image: "/cards/rolad.jpg", duelist: "Phuc" },
 
