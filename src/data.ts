@@ -256,7 +256,7 @@ const rawCards: CardInput[] = [
 
   // Long
   { name: "Sacred Beast", level: 9, rarity: "meta", locked: false, image: "/cards/sacredBeast.jpg", duelist: "Long" },
-  { name: "Ghostrick PK", level: 8, rarity: "rogue", locked: false, image: "/cards/ghostrickPK.jpg", duelist: "Long" 
+  { name: "Ghostrick PK", level: 8, rarity: "rogue", locked: false, image: "/cards/ghostrickPK.jpg", duelist: "Long" },
 
   // Toan
   { name: "Plunder Patrol", level: 7, rarity: "rogue", locked: false, image: "/cards/plunderPatrol.jpg", duelist: "Toan" },
