@@ -1,0 +1,45 @@
+/* Price checker — scoped under .pc so it cannot leak into the rest of the gallery. */
+.pc { --pc-gold: #f0d898; --pc-dim: rgba(240, 216, 152, 0.7); --pc-line: rgba(180, 130, 50, 0.35);
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 16px; align-items: start;
+  font-family: 'Noto Serif', Georgia, serif; color: #f8edd8; font-size: 0.8rem; }
+@media (max-width: 900px) { .pc { grid-template-columns: minmax(0, 1fr); } }
+.pc h3 { font-family: 'Cinzel', Georgia, serif; font-size: 0.85rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--pc-gold); margin: 0 0 8px; }
+.pc section { background: rgba(0, 0, 0, 0.28); border: 1px solid var(--pc-line); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px; }
+.pc small, .pc .pc-dim { color: var(--pc-dim); font-size: 0.7rem; }
+.pc input, .pc select, .pc textarea { background: linear-gradient(135deg, #2a1a06, #3d2810); color: var(--pc-gold);
+  border: 2px solid #7d5b35; border-radius: 7px; padding: 4px 8px; font-size: 0.75rem; max-width: 100%; box-sizing: border-box; }
+.pc textarea { width: 100%; resize: vertical; }
+/* Native dropdown popups ignore the gradient above and fall back to white, so give the list its own dark colours. */
+.pc select { color-scheme: dark; }
+.pc select option { background-color: #2a1a06; color: #f8edd8; }
+.pc select option:checked { background-color: #7a4820; color: #fff4d6; }
+.pc input:focus-visible, .pc select:focus-visible, .pc textarea:focus-visible, .pc button:focus-visible { outline: 2px solid var(--pc-gold); outline-offset: 2px; }
+.pc button { background: linear-gradient(135deg, #5a3010, #7a4820); color: var(--pc-gold); border: 2px solid #c9932a; border-radius: 8px;
+  padding: 5px 12px; cursor: pointer; font-family: 'Cinzel', Georgia, serif; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; }
+.pc button:hover:not(:disabled) { background: linear-gradient(135deg, #7a4820, #9a5e28); }
+.pc button:disabled { opacity: 0.4; cursor: default; }
+.pc button.pc-primary { background: linear-gradient(135deg, #8a5a14, #c9932a); color: #1e0a00; }
+.pc button.pc-ghost { background: transparent; border-color: var(--pc-line); }
+.pc .pc-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 6px; }
+.pc .pc-row > .pc-grow { flex: 1 1 120px; min-width: 0; }
+.pc .pc-full { width: 100%; }
+.pc .pc-notice { border-radius: 8px; padding: 6px 10px; margin-bottom: 10px; border: 1px solid; }
+.pc .pc-notice.ok { background: rgba(40, 120, 60, 0.25); border-color: #389448; }
+.pc .pc-notice.warn { background: rgba(200, 130, 20, 0.22); border-color: #c87a18; }
+.pc .pc-notice.err { background: rgba(170, 40, 40, 0.28); border-color: #b82828; }
+.pc .pc-notice.info { background: rgba(40, 100, 170, 0.22); border-color: #2478cc; }
+.pc .pc-bar { height: 8px; border-radius: 4px; background: rgba(0, 0, 0, 0.4); overflow: hidden; margin-top: 6px; }
+.pc .pc-bar > div { height: 100%; background: linear-gradient(to right, #c9932a, #f0d898); transition: width 0.2s; }
+.pc .pc-scroll { overflow-x: auto; }
+.pc table { border-collapse: collapse; width: 100%; font-size: 0.72rem; }
+.pc th, .pc td { border-bottom: 1px solid var(--pc-line); padding: 4px 6px; text-align: left; vertical-align: middle; white-space: nowrap; }
+.pc th { color: var(--pc-gold); font-family: 'Cinzel', Georgia, serif; font-size: 0.65rem; letter-spacing: 0.06em; position: sticky; top: 0; background: #2a1a0a; }
+.pc td.num, .pc th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.pc td.wrap { white-space: normal; min-width: 120px; }
+.pc tr[data-action='select-row'] { cursor: pointer; }
+.pc tr[data-action='select-row']:hover td, .pc tr.sel td { background: rgba(240, 216, 152, 0.1); }
+.pc .pc-up { color: #ff8a7a; } .pc .pc-down { color: #7fe08a; } .pc .pc-best { color: #7fe08a; font-weight: 700; }
+.pc img.pc-thumb { width: 44px; height: 62px; object-fit: cover; border-radius: 4px; display: block; }
+.pc details { margin-top: 6px; } .pc summary { cursor: pointer; color: var(--pc-gold); }
+.pc .pc-cart input[type='number'] { width: 56px; } .pc .pc-cart input[type='text'] { width: 100%; }

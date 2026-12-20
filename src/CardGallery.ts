@@ -2,11 +2,13 @@ import type { AppState, Card, Decklist, GameMode } from './types';
 import { cardsData, decklistsData, modesData } from './data';
 import { getRarityColors } from './utils';
 import { ModeController } from './ModeController';
+import { PriceChecker } from './price/PriceChecker';
 
 export class CardGallery {
-  private state: AppState & { currentDuelist: string, page: 'gallery' | 'decklist' | 'modes', selectedCard?: Card, selectedDecklistId?: number, displayCards: Card[], editingModeId?: number, isDeveloper: boolean, noDeckSelected: boolean };
+  private state: AppState & { currentDuelist: string, page: 'gallery' | 'decklist' | 'modes' | 'price', selectedCard?: Card, selectedDecklistId?: number, displayCards: Card[], editingModeId?: number, isDeveloper: boolean, noDeckSelected: boolean };
   private appElement: HTMLElement;
   private modeController: ModeController;
+  private priceChecker = new PriceChecker();
 
   private loadSavedModes(): { modes: GameMode[]; currentModeId: number } | null {
     try {
@@ -282,6 +284,13 @@ export class CardGallery {
               </div>
               <div style="font-family:'Cinzel',Georgia,serif;font-size:0.48rem;font-weight:700;color:#a88840;text-transform:uppercase;letter-spacing:0.13em;white-space:nowrap;">Tactician's View</div>
             </button>
+            <button class="open-price-btn" title="Check giá card"
+              style="background:linear-gradient(145deg,#1a0e04,#2e1c08);border:2px solid #8a6828;border-radius:10px;padding:8px 14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;box-shadow:0 4px 14px rgba(0,0,0,0.55),inset 0 1px 0 rgba(255,200,80,0.1);transition:all 0.2s;outline:none;min-width:80px;"
+              onmouseover="this.style.background='linear-gradient(145deg,#2e1c08,#4a2c10)';this.style.borderColor='#c9932a';"
+              onmouseout="this.style.background='linear-gradient(145deg,#1a0e04,#2e1c08)';this.style.borderColor='#8a6828';">
+              <div style="font-size:1.55rem;line-height:30px;height:30px;">💴</div>
+              <div style="font-family:'Cinzel',Georgia,serif;font-size:0.48rem;font-weight:700;color:#a88840;text-transform:uppercase;letter-spacing:0.13em;white-space:nowrap;">Price Check</div>
+            </button>
           </div>
         </div>
 
@@ -309,6 +318,11 @@ export class CardGallery {
                   <div style="width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#c9932a,#8B6914);border:1.5px solid #5a3d15;position:relative;z-index:1;"></div>
                 </div>
                 <div style="font-family:'Cinzel',Georgia,serif;font-size:0.38rem;font-weight:700;color:#a88840;text-transform:uppercase;letter-spacing:0.1em;white-space:nowrap;">Modes</div>
+              </button>
+              <button class="open-price-btn" title="Check giá card"
+                style="background:linear-gradient(145deg,#1a0e04,#2e1c08);border:2px solid #8a6828;border-radius:8px;padding:6px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;box-shadow:0 3px 10px rgba(0,0,0,0.55);outline:none;touch-action:manipulation;">
+                <div style="font-size:1.2rem;line-height:24px;height:24px;">💴</div>
+                <div style="font-family:'Cinzel',Georgia,serif;font-size:0.38rem;font-weight:700;color:#a88840;text-transform:uppercase;letter-spacing:0.1em;white-space:nowrap;">Price</div>
               </button>
             </div>
           </div>
@@ -375,10 +389,10 @@ export class CardGallery {
       <div 
         class="card cursor-pointer transition-transform duration-200 hover:-translate-y-0.5 hover:scale-[1.02] hover:z-10 ${glowClass}"
         data-card-id="${card.id}"
-        style="display:flex;flex-direction:column;${isMobile ? '' : 'height:220px;'}border-radius:12px;border:3px solid #7a5a2a;background:#1a1008;box-shadow:0 4px 16px rgba(0,0,0,0.55);overflow:hidden;"
+        style="display:flex;flex-direction:column;${isMobile ? '' : 'height:100%;min-height:0;'}border-radius:12px;border:3px solid #7a5a2a;background:#1a1008;box-shadow:0 4px 16px rgba(0,0,0,0.55);overflow:hidden;"
       >
         <!-- Image area -->
-        <div style="position:relative;${isMobile ? 'height:140px;' : 'flex:1;min-height:160px;'}overflow:hidden;background:linear-gradient(160deg,#2c1d0e,#1a1008);">
+        <div style="position:relative;${isMobile ? 'height:140px;' : 'flex:1;min-height:0;'}overflow:hidden;background:linear-gradient(160deg,#2c1d0e,#1a1008);">
 
           <!-- Level badge – top-left gold circle -->
           <div style="position:absolute;top:5px;left:5px;z-index:20;width:26px;height:26px;background:linear-gradient(135deg,#c9932a,#8B6914);border:2px solid #3d2510;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',Georgia,serif;font-size:0.72rem;font-weight:900;color:#fff;box-shadow:0 2px 6px rgba(0,0,0,0.6);">
@@ -661,6 +675,28 @@ export class CardGallery {
           </div>
         </div>
       `;
+    } else if (this.state.page === 'price') {
+      this.appElement.innerHTML = `
+        <div class="gallery-container w-full max-w-6xl mx-auto p-4" style="display:flex;flex-direction:column;height:calc(100vh - 2rem);overflow:hidden;">
+          ${this.createHeader()}
+          <div class="quest-board rounded-2xl border-4 border-wood-dark" style="flex:1;min-height:0;display:flex;flex-direction:column;padding:16px;margin-top:0;">
+            <div style="flex-shrink:0;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;">
+              <div>
+                <div style="font-family:'Cinzel',Georgia,serif;font-size:1.4rem;font-weight:900;color:#f0d898;letter-spacing:0.1em;">Price Check</div>
+                <div style="font-family:'Noto Serif',Georgia,serif;font-size:0.75rem;color:rgba(240,216,152,0.75);margin-top:4px;">So sánh giá card trên Yuyutei, Bigweb và Toretoku.</div>
+              </div>
+              <button id="backToGallery"
+                style="background:linear-gradient(135deg,#5a3010,#7a4820);border:2px solid #c9932a;border-radius:10px;padding:8px 16px;cursor:pointer;color:#f0d898;font-family:'Cinzel',Georgia,serif;font-size:0.72rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;box-shadow:0 4px 12px rgba(0,0,0,0.45);outline:none;white-space:nowrap;"
+                onmouseover="this.style.background='linear-gradient(135deg,#7a4820,#9a5e28)';"
+                onmouseout="this.style.background='linear-gradient(135deg,#5a3010,#7a4820)';">
+                ⚔ Quest Board
+              </button>
+            </div>
+            <div id="priceRoot" style="flex:1;min-height:0;overflow-y:auto;"></div>
+          </div>
+        </div>
+      `;
+      this.priceChecker.mount(this.appElement.querySelector('#priceRoot') as HTMLElement);
     } else if (this.state.page === 'decklist' && this.state.selectedCard) {
       this.appElement.innerHTML = this.createDecklistPage(this.state.selectedCard);
     }
@@ -670,16 +706,35 @@ export class CardGallery {
     // Duelist filter
     const duelistFilter = this.appElement.querySelector('#duelistFilter') as HTMLSelectElement;
     if (duelistFilter) {
+      // True while the native popup list is open, so we don't hijack arrow keys used to browse it.
+      let popupOpen = false;
+      duelistFilter.addEventListener('mousedown', () => { popupOpen = !popupOpen; });
+      duelistFilter.addEventListener('blur', () => { popupOpen = false; });
+
       duelistFilter.addEventListener('change', (e) => {
+        popupOpen = false;
         const value = (e.target as HTMLSelectElement).value;
         if (!value) return; // ignore the "Please select" placeholder
-        this.state.currentDuelist = value;
-        this.state.currentPage = 0;
-        this.state.noDeckSelected = false;
-        const filtered = this.state.cards.filter(card => card.duelist === value);
-        this.state.displayCards = this.shuffleCards(filtered);
-        this.render();
-        this.attachEventListeners();
+        this.selectDuelist(value);
+      });
+
+      // Focused dropdown: ArrowUp / ArrowDown move to the previous / next guild.
+      duelistFilter.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' || e.key === 'Enter') {
+          popupOpen = false;
+          return;
+        }
+        if (popupOpen || e.altKey || e.ctrlKey || e.metaKey) return;
+        if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return;
+
+        e.preventDefault();
+        const duelists = this.getDuelists();
+        const current = duelists.indexOf(duelistFilter.value);
+        const step = e.key === 'ArrowDown' ? 1 : -1;
+        // From the "Please select" placeholder (index -1) ArrowDown goes to the first guild.
+        const next = current === -1 ? (step === 1 ? 0 : -1) : current + step;
+        if (next < 0 || next >= duelists.length) return; // clamp at both ends
+        this.selectDuelist(duelists[next]);
       });
     }
 
@@ -718,11 +773,21 @@ export class CardGallery {
       );
     }
 
-    const openModePageBtn = this.appElement.querySelector('#openModePageBtn');
-    openModePageBtn?.addEventListener('click', () => {
-      this.state.page = 'modes';
-      this.render();
-      this.attachEventListeners();
+    // The header renders a desktop and a mobile copy of this button (same id), so bind every copy.
+    this.appElement.querySelectorAll('[id="openModePageBtn"]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        this.state.page = 'modes';
+        this.render();
+        this.attachEventListeners();
+      });
+    });
+
+    this.appElement.querySelectorAll('.open-price-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        this.state.page = 'price';
+        this.render();
+        this.attachEventListeners();
+      });
     });
 
     // Card click events (only in gallery page)
@@ -774,7 +839,22 @@ export class CardGallery {
     });
   }
 
-  // changeFilter removed, no filtering
+  private getDuelists(): string[] {
+    return Array.from(new Set(this.state.cards.map(card => card.duelist)));
+  }
+
+  // Switch guild, re-render, and keep keyboard focus on the dropdown
+  // (render() rebuilds the DOM, which would otherwise drop focus after every change).
+  private selectDuelist(value: string): void {
+    this.state.currentDuelist = value;
+    this.state.currentPage = 0;
+    this.state.noDeckSelected = false;
+    const filtered = this.state.cards.filter(card => card.duelist === value);
+    this.state.displayCards = this.shuffleCards(filtered);
+    this.render();
+    this.attachEventListeners();
+    (this.appElement.querySelector('#duelistFilter') as HTMLSelectElement | null)?.focus();
+  }
 
   private handleCardClick(cardId: number): void {
     const card = this.state.cards.find(c => c.id === cardId);

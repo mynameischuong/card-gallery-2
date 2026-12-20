@@ -42,7 +42,7 @@ const rawCards: CardInput[] = [
   { name: "Angelechy", level: 10, rarity: "meta", locked: false, image: "/cards/angelechy.jpg", duelist: "Son" },
   { name: "Red Dragon Archfiend", level: 7, rarity: "rogue", locked: false, image: "/cards/redDragonArchfiend.jpg", duelist: "Son" },
   { name: "Reindsurm", level: 7, rarity: "rogue", locked: false, image: "/cards/reindsurm.jpg", duelist: "Son" },
-  { name: "Mitsurugi Rolad Azamina", level: 8, rarity: "rogue", locked: false, image: "/cards/mitsurugi.jpg", duelist: "Son" },
+  { name: "Mitsurugi Rolad Azamina", level: 9, rarity: "meta", locked: false, image: "/cards/roladAzaDMitsu.jpg", duelist: "Son" },
   { name: "Elfnote", level: 9, rarity: "rogue", locked: false, image: "/cards/elfnote.jpg", duelist: "Son" },
   { name: "Sun God", level: 7, rarity: "rogue", locked: false, image: "/cards/sunGod.jpg", duelist: "Son" },
   { name: "Ashtra", level: 9, rarity: "meta", locked: false, image: "/cards/ashtra.jpg", duelist: "Son" },
@@ -64,12 +64,12 @@ const rawCards: CardInput[] = [
   // Khang Hề
   { name: "Clown Crew Reindsurm", level: 8, rarity: "rogue", locked: false, image: "/cards/clownCrewReindsurm.jpg", duelist: "Khang Hề" },
   { name: "Lunalight", level: 8, rarity: "rogue", locked: false, image: "/cards/lunalight.jpg", duelist: "Khang Hề" },
-  { name: "X-saber", level: 6, rarity: "semi-competitive", locked: false, image: "/cards/xSaber.jpg", duelist: "Khang Hề" },
+  { name: "X-saber", level: 6, rarity: "semi-competitive", locked: false, image: "/cards/x-saber.jpg", duelist: "Khang Hề" },
   { name: "Speedroid", level: 7, rarity: "semi-competitive", locked: false, image: "/cards/speedroid.jpg", duelist: "Khang Hề" },
 
   // Hieu
   { name: "Enneacraft", level: 7, rarity: "rogue", locked: false, image: "/cards/enneacraft.jpg", duelist: "Hieu" },
-  { name: "Blue-eyes", level: 8, rarity: "rogue", locked: false, image: "/cards/blueEyes.jpg", duelist: "Hieu" },
+  { name: "Blue-eyes", level: 8, rarity: "rogue", locked: false, image: "/cards/blueEyes.jpeg", duelist: "Hieu" },
   { name: "Dinomorphia", level: 6, rarity: "semi-competitive", locked: false, image: "/cards/dinomorphia.jpg", duelist: "Hieu" },
   { name: "Sacred Beast", level: 9, rarity: "meta", locked: false, image: "/cards/newSacredBeast.jpg", duelist: "Hieu" },
 
@@ -150,7 +150,7 @@ const rawCards: CardInput[] = [
   //{ name: "Lunalight", level: 8, rarity: "rogue", locked: false, image: "/cards/lunalight-1.jpg", duelist: "Du" },
 
   // Duong
-  { name: "Marincess", level: 8, rarity: "rogue", locked: false, image: "/cards/marincess.jpg", duelist: "BaoCyberse" },
+  { name: "Marincess", level: 8, rarity: "rogue", locked: false, image: "/cards/marincess.jpg", duelist: "Duong" },
   { name: "Dark World", level: 6, rarity: "semi-competitive", locked: false, image: "/cards/darkWorld.jpg", duelist: "Duong" },
   { name: "Red-eyes", level: 6, rarity: "semi-competitive", locked: false, image: "/cards/redEyes-1.jpg", duelist: "Duong" },
   { name: "Shining Sarcophagus", level: 6, rarity: "semi-competitive", locked: false, image: "/cards/shiningSarcophagus.jpg", duelist: "Duong" },
@@ -158,7 +158,7 @@ const rawCards: CardInput[] = [
   { name: "Millennium", level: 6, rarity: "semi-competitive", locked: false, image: "/cards/millennium.jpeg", duelist: "Duong" },
   { name: "Hecahands", level: 7, rarity: "rogue", locked: false, image: "/cards/hecahands.jpg", duelist: "Duong" },
   { name: "Shark", level: 7, rarity: "rogue", locked: false, image: "/cards/shark.jpg", duelist: "Duong" },
-  { name: "Atlantis", level: 7, rarity: "semi-competitive", locked: false, image: "/cards/atlantis.jpg", duelist: "Fake" },
+  { name: "Atlantis", level: 7, rarity: "semi-competitive", locked: false, image: "/cards/atlantis.jpg", duelist: "Duong" },
 
   // Duy
 //   { name: "Crystron K9", level: 8, rarity: "rogue", locked: false, image: "/cards/crystron-1.jpg", duelist: "Duy" },
@@ -196,15 +196,15 @@ const rawCards: CardInput[] = [
   { name: "Blitzclique", level: 8, rarity: "rogue", locked: false, image: "/cards/blitzclique.jpg", duelist: "Phuc" },
   { name: "Ashened", level: 5, rarity: "semi-competitive", locked: false, image: "/cards/ashened.jpeg", duelist: "Phuc" },
   { name: "Lair of Darkness", level: 6, rarity: "semi-competitive", locked: false, image: "/cards/lairOfDarkness.png", duelist: "Phuc" },
-  { name: "Orcust", level: 7, rarity: "semi-competitive", locked: false, image: "/cards/orcust.jpg", duelist: "Phuc" },
   { name: "Vanquish Soul K9", level: 8, rarity: "rogue", locked: false, image: "/cards/vanquishSoul.jpg", duelist: "Phuc" },
   { name: "Unchained", level: 8, rarity: "rogue", locked: false, image: "/cards/unchained.jpg", duelist: "Phuc" },
-  { name: "Ritual of Light and Darkness", level: 9, rarity: "meta", locked: false, image: "/cards/rolad.jpg", duelist: "Phuc" },
+  { name: "Sky Striker", level: 8, rarity: "rogue", locked: false, image: "/cards/skyStriker.jpg", duelist: "Phuc" },
+  { name: "Mitsurugi Azamina Rolad Orcust", level: 9, rarity: "rogue", locked: false, image: "/cards/mitsuAzaRoladOrcust.jpg", duelist: "Phu" },
 
   // Tai
   { name: "Yummy", level: 8, rarity: "rogue", locked: false, image: "/cards/yummy-3.jpg", duelist: "Tai" },
   { name: "Super Quantal", level: 7, rarity: "rogue", locked: false, image: "/cards/superQuantal.jpg", duelist: "Tai" },
-  { name: "Kewl Tune", level: 9, rarity: "meta", locked: false, image: "/cards/kewlTune.jpg", duelist: "Tai" },
+  { name: "Kewl Tune", level: 7, rarity: "rogue", locked: false, image: "/cards/kewlTune.jpg", duelist: "Tai" },
 
 //   // Tam
 //   { name: "X-saber", level: 6, rarity: "semi-competitive", locked: false, image: "/cards/x-saber.jpg", duelist: "Tam" },
@@ -256,7 +256,7 @@ const rawCards: CardInput[] = [
 
   // Long
   { name: "Sacred Beast", level: 9, rarity: "meta", locked: false, image: "/cards/sacredBeast.jpg", duelist: "Long" },
-  { name: "Ghostrick", level: 8, rarity: "rogue", locked: false, image: "/cards/ghostrick.jpg", duelist: "Long" },
+  { name: "Ghostrick PK", level: 8, rarity: "rogue", locked: false, image: "/cards/ghostrickPK.jpg", duelist: "Long" 
 
   // Toan
   { name: "Plunder Patrol", level: 7, rarity: "rogue", locked: false, image: "/cards/plunderPatrol.jpg", duelist: "Toan" },

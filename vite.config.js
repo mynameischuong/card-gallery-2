@@ -9,7 +9,11 @@ export default defineConfig(({ command }) => {
     plugins: [react()], // Added this!
     server: {
       port: 5173,
-      open: true
+      open: true,
+      // Price Check: forward API calls to the local price server (cd server && npm start)
+      proxy: {
+        '/api/price': 'http://127.0.0.1:8787'
+      }
     },
     build: {
       outDir: 'dist',
